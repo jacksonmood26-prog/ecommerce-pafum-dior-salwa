@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dior Fragrance Boutique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrapper" id="mainWrapper">
+    <header>
+        <div class="logo">
+            <h1 id="shopName">Dior Atelier Modern</h1>
+            <p id="shopDesc">Koleksi wewangian kontemporer nan eksklusif.</p>
+        </div>
+        <button class="theme-btn" onclick="ubahTema()">Ganti Mode Tampilan</button>
+    </header>
+
+    <div class="main-content">
+        <main class="products-grid" id="productArea"></main>
+
+        <aside class="sidebar-cart">
+            <h3 class="cart-title">Tas Belanja</h3>
+            <ul class="cart-list" id="cartList">
+                <li style="color: var(--text-muted); text-align: center; padding: 20px 0;">Belum ada parfum terpilih</li>
+            </ul>
+            <div class="total-section">
+                <span>Total:</span>
+                <span id="totalPrice">Rp 0</span>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">Proses Pemesanan</button>
+        </aside>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+/* --- VARIABEL TEMA UTAMA (MODERN LUXURY) --- */
+:root {
+    --bg-body: #f8fafc;
+    --bg-container: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --accent: #5e6472; /* Warna abu khas Gris Dior kontemporer */
+    --accent-hover: #334155;
+    --border: #e2e8f0;
+    --radius-card: 12px;
+    --radius-btn: 6px;
+    --shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+    --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-heading: 'Segoe UI', system-ui, sans-serif;
+    --text-transform: none;
+}
+
+/* --- VARIABEL TEMA KLASIK (MAISON CHRISTIAN DIOR TRADITIONAL) --- */
+.classic-mode {
+    --bg-body: #f7f4eb;
+    --bg-container: #fffefb;
+    --text-main: #111111;
+    --text-muted: #555555;
+    --accent: #800020; /* Warna merah Burgundy klasik */
+    --accent-hover: #4a0012;
+    --border: #111111;
+    --radius-card: 0px;
+    --radius-btn: 0px;
+    --shadow: none;
+    --font-sans: 'Georgia', serif;
+    --font-heading: 'Times New Roman', serif;
+    --text-transform: uppercase;
+}
+
+/* --- STYLING DASAR --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    transition: background 0.3s, color 0.3s, border 0.3s, border-radius 0.3s;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    padding: 35px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.wrapper {
+    width: 100%;
+    max-width: 1200px;
+    background-color: var(--bg-container);
+    padding: 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+}
+
+.classic-mode .wrapper {
+    border: 3px double var(--border);
+}
+
+/* --- HEADER --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 25px;
+    margin-bottom: 35px;
+}
+
+.classic-mode header {
+    border-bottom: 4px double var(--border);
+}
+
+.logo h1 {
+    font-family: var(--font-heading);
+    text-transform: var(--text-transform);
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+
+.logo p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+.theme-btn {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: var(--radius-btn);
+    letter-spacing: 0.5px;
+}
+
+.theme-btn:hover {
+    background-color: var(--text-main);
+    color: var(--bg-container);
+}
+
+/* --- LAYOUT UTAMA --- */
+.main-content {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 40px;
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- GRID PRODUK PARFUM --- */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background-color: var(--bg-container);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+}
+
+.card-img {
+    height: 180px;
+    background-color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    border-radius: calc(var(--radius-card) - 4px);
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+}
+
+.card-img {
+    width: 100%;       /* Memastikan lebar gambar penuh mengikuti kartu */
+    height: 180px;      /* Tinggi proporsional gambar */
+    object-fit: cover;  /* Membuat gambar otomatis terpotong rapi tanpa gepeng */
+    border-radius: calc(var(--radius-card) - 4px);
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+}
+
+.classic-mode .card-img {
+    background-color: #ede6d0;
+}
+
+.card-title {
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+.card-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.card-price {
+    color: var(--accent);
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+
+.btn-add {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: var(--radius-btn);
+    margin-top: auto;
+    font-family: var(--font-sans);
+    letter-spacing: 0.5px;
+}
+
+.btn-add:hover {
+    background-color: var(--accent-hover);
+}
+
+/* --- SIDEBAR KERANJANG --- */
+.sidebar-cart {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 25px;
+    align-self: start;
+    box-shadow: var(--shadow);
+}
+
+.cart-title {
+    font-family: var(--font-heading);
+    text-transform: var(--text-transform);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.cart-list {
+    list-style: none;
+    max-height: 280px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.9rem;
+}
+
+.btn-del {
+    background: none;
+    border: none;
+    color: #dc2626;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-left: 8px;
+}
+
+.total-section {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 1.15rem;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.btn-checkout {
+    background-color: #1e293b;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: var(--radius-btn);
+    font-family: var(--font-sans);
+    letter-spacing: 0.5px;
+}
+
+.classic-mode .btn-checkout {
+    background-color: var(--accent);
+}
+
+.btn-checkout:hover {
+    opacity: 0.9;
+}
